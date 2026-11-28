@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>com.nethuwa.aimpro.universal-dns</string>
+<key>PayloadUUID</key><string>01C374A5-5349-46AF-87DF-B9200C9719C0</string>
+<key>PayloadDisplayName</key><string>NETHUWA AIM PRO Universal DNS</string>
+<key>PayloadDescription</key><string>Optional Cloudflare DNS-over-HTTPS profile for compatible iOS devices. Does not modify game aim or gameplay.</string>
+<key>DNSSettings</key><dict>
+<key>DNSProtocol</key><string>HTTPS</string>
+<key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
+</dict></dict></array>
+<key>PayloadDisplayName</key><string>NETHUWA AIM PRO DNS</string>
+<key>PayloadIdentifier</key><string>com.nethuwa.aimpro.universal</string>
+<key>PayloadOrganization</key><string>NETHUWA AIM PRO</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>5754A005-B7BC-4A87-B4F1-6B688E7F3B3F</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></plist>

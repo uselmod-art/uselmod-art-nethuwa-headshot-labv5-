@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711"><title>NETHUWA AIM PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090711;color:#f8f4ff;font:15px -apple-system,BlinkMacSystemFont,Arial;padding:16px;max-width:760px;margin:auto}
+.hero{border:1px solid #a72aff;border-radius:22px;padding:22px;background:radial-gradient(circle at 15% 10%,#5d087b 0,#1b0d2c 35%,#0c0914 75%);box-shadow:0 0 24px #8a18db55}
+.logo{font-size:12px;letter-spacing:4px;color:#e8aaff}.hero h1{font-size:34px;line-height:1;margin:9px 0}.hero h1 span{color:#d12cff}.tag{color:#e2c9ff}
+.card{background:#15111e;border:1px solid #63318a;border-radius:17px;padding:17px;margin-top:14px}
+h2{font-size:16px;color:#e68aff;margin:0 0 10px}.muted{color:#b9afc7;font-size:13px;line-height:1.5}
+select,input{width:100%;accent-color:#d52cff}select{background:#21172e;color:white;border:1px solid #8750a7;border-radius:10px;padding:12px;margin:7px 0 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px;background:#21172e;border:1px solid #4e2869;border-radius:13px}
+.tile b{display:block;color:#fff;margin-bottom:5px}.value{float:right;color:#f09cff;font-weight:700}
+input[type=range]{margin:8px 0 15px}button,.download{display:inline-block;background:linear-gradient(90deg,#a400e8,#ec2cff);border:0;color:white;padding:12px 16px;border-radius:11px;font-weight:800;text-decoration:none}
+.small{font-size:12px;color:#b9afc7;line-height:1.5}.status{color:#9effbe}.foot{padding:16px;text-align:center;color:#9a8ea8;font-size:12px}
+</style></head><body>
+<header class="hero"><div class="logo">NETHUWA GAMING TOOLS</div><h1>NETHUWA<br><span>AIM PRO</span></h1><div class="tag">HEADSHOT • ONE TAP • DEVICE CALIBRATION</div><p class="muted">One responsive settings tool for iPhone 8 through iPhone 18 Pro Max.</p></header>
+<section class="card"><h2>DEVICE SELECTOR</h2><label for="device">Choose your iPhone model</label>
+<select id="device" onchange="updateDevice()"></select><div class="muted" id="deviceNote">Choose the exact model for the appropriate screen/touch preset.</div></section>
+<section class="card"><h2>AIM / SENSITIVITY CALIBRATOR</h2><div class="muted">Editable starting points only. Free Fire sensitivity scale: 0–200.</div><div id="sliders"></div><button onclick="resetValues()">RESET PRESET</button></section>
+<section class="card"><h2>DNS PROFILE</h2><p class="muted">Universal optional encrypted DNS profile for compatible iOS versions. It is not a VPN and does not provide aim assist, head-lock, recoil removal, or guaranteed lower ping.</p><a class="download" href="NETHUWA_AIM_PRO_UNIVERSAL_DNS.mobileconfig">GET DNS PROFILE</a><p class="small">Open the downloaded profile, then review/install it in Settings → Profile Downloaded (or General → VPN & Device Management). Remove it from the same settings area whenever you want.</p></section>
+<section class="card"><h2>OPTIMIZER / OTHER TOOLS</h2><div class="row"><div class="tile"><b>Device prep</b><span class="small">Close unused apps; keep storage free; avoid overheating.</span></div><div class="tile"><b>Network check</b><span class="small">Compare ping and packet stability before/after DNS.</span></div><div class="tile"><b>Drag practice</b><span class="small">Use Training Ground and adjust values in small steps.</span></div><div class="tile"><b>Fire button</b><span class="small">Adjust size and placement in Free Fire controls.</span></div></div></section>
+<p class="foot">Independent fan-made utility. Not affiliated with Garena. No game injection, memory editing, macros, or automatic aiming.</p>
+<script>
+const models=[];
+for(let n=8;n<=18;n++){
+  if(n===8) models.push("iPhone 8");
+  else if(n===9) continue;
+  else if(n===10) {models.push("iPhone X","iPhone XR","iPhone XS","iPhone XS Max");}
+  else if(n===11) models.push("iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max");
+  else if(n===12) models.push("iPhone 12 mini","iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max");
+  else if(n===13) models.push("iPhone 13 mini","iPhone 13","iPhone 13 Pro","iPhone 13 Pro Max");
+  else if(n===14) models.push("iPhone 14","iPhone 14 Plus","iPhone 14 Pro","iPhone 14 Pro Max");
+  else if(n===15) models.push("iPhone 15","iPhone 15 Plus","iPhone 15 Pro","iPhone 15 Pro Max");
+  else if(n===16) models.push("iPhone 16","iPhone 16 Plus","iPhone 16 Pro","iPhone 16 Pro Max","iPhone 16e");
+  else if(n===17) models.push("iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max","iPhone 17 Air");
+  else if(n===18) models.push("iPhone 18","iPhone 18 Pro","iPhone 18 Pro Max");
+}
+models.splice(1,0,"iPhone SE (2nd generation)","iPhone SE (3rd generation)");
+const sel=document.getElementById('device');models.forEach(m=>{let o=document.createElement('option');o.textContent=m;o.value=m;sel.appendChild(o)});
+sel.value="iPhone SE (2nd generation)";
+const base=[["General",185],["Red Dot",180],["2X Scope",170],["4X Scope",155],["Sniper",90],["Free Look",130],["Fire Button Size (%)",48]];
+function draw(){document.getElementById('sliders').innerHTML=base.map(([name,val],i)=>`<div><div>${name}<span class="value" id="v${i}">${val}</span></div><input type="range" min="${i===6?20:0}" max="${i===6?100:200}" value="${val}" oninput="document.getElementById('v${i}').textContent=this.value"></div>`).join('')}
+function resetValues(){draw()}
+function updateDevice(){document.getElementById('deviceNote').textContent="Selected: "+sel.value+". Sensitivity is a starting preset; tune it in Training Ground because touch feel, iOS version, FPS, and personal drag style vary."}
+draw();updateDevice();
+</script></body></html>
